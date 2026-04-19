@@ -1,5 +1,5 @@
 @tool
-extends AnimatableBody2D
+class_name Asteroid extends AnimatableBody2D
 
 enum Size { LARGE, SMALL, TINY }
 

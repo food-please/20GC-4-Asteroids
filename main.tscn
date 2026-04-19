@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b0kutc24gn1pt" path="res://ship/player/player_controller.gd" id="3_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dxht3vpvnagfp" path="res://ship/ship.tscn" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://dahrilasm6qkc" path="res://weapons/projectile_manager.gd" id="4_7mycd"]
+[ext_resource type="Resource" uid="uid://bsot0d4n6yjf0" path="res://ship/player/player.stats.tres" id="4_272bh"]
 [ext_resource type="PackedScene" uid="uid://b5lvheiyqev6d" path="res://asteroids/asteroid.tscn" id="5_7mycd"]
 [ext_resource type="Script" uid="uid://cc440b4f4l7ki" path="res://shakeable_camera.gd" id="5_lquwl"]
 
@@ -19,7 +20,12 @@ position = Vector2(148, 118)
 position = Vector2(479, 213)
 scale = Vector2(0.5, 0.5)
 motion_mode = 1
+stats = ExtResource("4_272bh")
+knockback_resist = 0.0
+linear_acceleration = 1500.0
 max_linear_speed = 780.0
+angular_acceleration = 18.84955592153876
+max_angular_speed = 3.141592653589793
 
 [node name="Projectiles" type="Node2D" parent="World" unique_id=1783126243]
 script = ExtResource("4_7mycd")

@@ -29,6 +29,10 @@ var angular_velocity: float = 0.0
 
 
 func _ready() -> void:
+	assert(stats != null, "Ship %s needs stats!" % name)
+	
+	stats.hull_depleted.connect(explode, CONNECT_DEFERRED)
+	
 	_visibility.screen_exited.connect(
 		func _on_screen_exited() -> void:
 			var bounds: = get_viewport_rect()
@@ -62,6 +66,13 @@ func _physics_process(delta: float) -> void:
 		# This is necessary since only one CharacterBody2D will process this collision.
 		if collider is Ship:
 			collider.velocity = collider.knockback(-collision.get_normal(), velocity, self)
+		elif collider is Asteroid:
+			var asteroid_hit: = Hit.new()
+			asteroid_hit.hull_damage = 1
+			asteroid_hit.global_position = collider.position
+			asteroid_hit.knockback_direction = collision.get_normal()
+			
+			take_hit(asteroid_hit)
 		knockback_velocity += knockback(collision.get_normal(), collision.get_collider_velocity(),
 			collider)
 		
@@ -70,11 +81,6 @@ func _physics_process(delta: float) -> void:
 	
 	if num_collisions > 0:
 		velocity = knockback_velocity.limit_length(max_linear_speed)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_released("ui_cancel"):
-		explode()
 
 
 ## collider_velocity is fully transferred to the Ship.
