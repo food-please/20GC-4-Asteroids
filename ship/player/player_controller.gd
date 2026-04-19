@@ -5,6 +5,11 @@ extends Node2D
 
 func _ready() -> void:
 	assert(ship != null, "Player controller must be child of a Ship!")
+	
+	ship.exploded.connect(
+		func _on_ship_exploded() -> void:
+			process_mode = Node.PROCESS_MODE_DISABLED
+	)
 
 
 func _process(delta: float) -> void:

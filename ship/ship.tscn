@@ -4,6 +4,44 @@
 [ext_resource type="Texture2D" uid="uid://da1mqqc6bujr8" path="res://ship/player/player_ship.atlastex" id="2_1vtf4"]
 [ext_resource type="Shape2D" uid="uid://btvqef7fhay6f" path="res://ship/player/player_ship_collision_shape.tres" id="3_r4tgf"]
 
+[sub_resource type="Animation" id="Animation_1vtf4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r4tgf"]
+resource_name = "hurt"
+length = 0.16
+step = 0.04
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.6627451, 0.60784316, 1), Color(1, 1, 1, 1), Color(1, 0.6627451, 0.60784316, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_54674"]
+_data = {
+&"RESET": SubResource("Animation_1vtf4"),
+&"hurt": SubResource("Animation_r4tgf")
+}
+
 [node name="Ship" type="CharacterBody2D" unique_id=477776829]
 script = ExtResource("1_jgjpc")
 
@@ -15,6 +53,7 @@ texture = ExtResource("2_1vtf4")
 shape = ExtResource("3_r4tgf")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=434353631]
+libraries/ = SubResource("AnimationLibrary_54674")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1008160874]
 rect = Rect2(-64, -64, 128, 128)

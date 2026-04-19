@@ -1,9 +1,13 @@
 class_name Ship extends CharacterBody2D
 
+signal exploded()
+
 ## The offset applied to the object as it wraps around the screen.
 const SCREEN_WRAP_OFFSET: = 32
 
 const MAX_COLLISIONS_PER_FRAME: = 4
+
+@export var stats: Stats
 
 ## Determines how much the ship will resist knockback from damage and collisions.
 ## The higher the value, the greater the resistance.
@@ -68,6 +72,11 @@ func _physics_process(delta: float) -> void:
 		velocity = knockback_velocity.limit_length(max_linear_speed)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_released("ui_cancel"):
+		explode()
+
+
 ## collider_velocity is fully transferred to the Ship.
 func knockback(knockback_direction: Vector2, collider_velocity: Vector2, collider: Object = null,
 		knockback_damping: = 1.0) -> Vector2:
@@ -81,3 +90,38 @@ func knockback(knockback_direction: Vector2, collider_velocity: Vector2, collide
 		knockback_velocity *= collider.collision_repulsion
 	
 	return knockback_velocity
+
+
+func take_hit(hit: Hit) -> void:
+	stats.hull -= hit.hull_damage
+	
+	if stats.hull > 0:
+		#hit_sound.stop()
+		#hit_sound.stream = hit.hull_sfx
+		#hit_sound.play()
+		
+		velocity = knockback(hit.knockback_direction, hit.transferred_velocity)\
+				.limit_length(max_linear_speed)
+		
+		anim.play("hurt")
+		
+		var new_explosion = load("res://explosion/dust_hit.tscn").instantiate()
+		new_explosion.global_position = hit.global_position
+		get_parent().add_child(new_explosion)
+		new_explosion.explode(-hit.knockback_direction)
+
+
+## Animate the destruction of the ship, playing a series of explosions before freeing the object.
+func explode() -> void:
+	# First of all, should disable further input
+	# Weapons should no longer fire
+	
+	var explosion_scene: = preload("res://explosion/explosion.tscn")
+	var explosion: = explosion_scene.instantiate()
+	
+	exploded.emit()
+	
+	get_parent().add_child(explosion)
+	explosion.global_position = global_position
+	explosion.explosion_frame.connect(queue_free)
+	explosion.explode()
