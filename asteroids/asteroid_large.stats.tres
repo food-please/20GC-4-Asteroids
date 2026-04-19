@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Stats" format=3 uid="uid://b4xuy74vvmmrg"]
+
+[ext_resource type="Script" uid="uid://4r6qjccncx1m" path="res://ship/stats.gd" id="1_3c8nk"]
+
+[resource]
+script = ExtResource("1_3c8nk")
+max_hull = 4.0
+hull = 4.0
+metadata/_custom_type_script = "uid://4r6qjccncx1m"
