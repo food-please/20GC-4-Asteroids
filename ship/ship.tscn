@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dxht3vpvnagfp"]
+
+[ext_resource type="Script" uid="uid://dtwwi6iavjn1b" path="res://ship/ship.gd" id="1_jgjpc"]
+[ext_resource type="Texture2D" uid="uid://da1mqqc6bujr8" path="res://ship/player/player_ship.atlastex" id="2_1vtf4"]
+[ext_resource type="Shape2D" uid="uid://btvqef7fhay6f" path="res://ship/player/player_ship_collision_shape.tres" id="3_r4tgf"]
+
+[node name="Ship" type="CharacterBody2D" unique_id=477776829]
+script = ExtResource("1_jgjpc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=28458649]
+rotation = 1.5707964
+texture = ExtResource("2_1vtf4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1394149863]
+shape = ExtResource("3_r4tgf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=434353631]
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1008160874]
+rect = Rect2(-64, -64, 128, 128)

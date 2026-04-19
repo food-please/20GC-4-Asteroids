@@ -1,0 +1,4 @@
+[gd_resource type="ConvexPolygonShape2D" format=3 uid="uid://btvqef7fhay6f"]
+
+[resource]
+points = PackedVector2Array(45, 0, -35, -40, -35, 40)
