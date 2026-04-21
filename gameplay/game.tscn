@@ -18,6 +18,44 @@
 [ext_resource type="Script" uid="uid://pgiwjkm3d2q7" path="res://ui/wave_counter.gd" id="15_vhs8o"]
 [ext_resource type="Script" uid="uid://dciqn4d3487ib" path="res://ui/life_counter.gd" id="16_f0qbb"]
 
+[sub_resource type="Animation" id="Animation_7fn10"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ybcug"]
+resource_name = "hide"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sv7vr"]
+_data = {
+&"RESET": SubResource("Animation_7fn10"),
+&"hide": SubResource("Animation_ybcug")
+}
+
 [node name="Game" type="Node2D" unique_id=201139554]
 script = ExtResource("1_61k16")
 menu_state = ExtResource("2_7fn10")
@@ -47,26 +85,29 @@ script = ExtResource("12_shp5p")
 script = ExtResource("13_6cgeh")
 ship = NodePath("../World/Ship")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1333958422]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1333958422]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=634213712]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=634213712]
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 89.0
 offset_bottom = 97.0
 scale = Vector2(1.5, 1.5)
 
-[node name="Score" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=958410149]
+[node name="Score" type="Label" parent="UI/VBoxContainer" unique_id=958410149]
 layout_mode = 2
 text = "SCORE: 0"
 script = ExtResource("14_e4kta")
 
-[node name="Wave" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=395589605]
+[node name="Wave" type="Label" parent="UI/VBoxContainer" unique_id=395589605]
 layout_mode = 2
 text = "WAVE: 1"
 script = ExtResource("15_vhs8o")
 
-[node name="Lives" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=80348772]
+[node name="Lives" type="Label" parent="UI/VBoxContainer" unique_id=80348772]
 layout_mode = 2
 text = "LIVES: 3"
 script = ExtResource("16_f0qbb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=1960496969]
+libraries/ = SubResource("AnimationLibrary_sv7vr")

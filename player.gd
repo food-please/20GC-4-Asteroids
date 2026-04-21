@@ -30,14 +30,13 @@ var wave: = 0:
 
 var ship: Ship:
 	set(value):
-		print("Player ship set.")
 		ship = value
 		if ship != null:
 			safe_point = ship.position
 			ship.exploded.connect(
 				func _on_ship_exploded() -> void:
 					if not _lose_life():
-						print ("Game over!")
+						pass
 					
 					else:
 						pass

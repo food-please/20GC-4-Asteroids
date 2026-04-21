@@ -11,13 +11,11 @@ func _ready() -> void:
 	
 	asteroids.populate_asteroid_field(asteroids.start_asteroids, Vector2.INF, 0)
 	
-	print("STart blackout")
 	set_process_unhandled_input(false)
 	Blackout.blackout()
 	await Blackout.reveal()
 	set_process_unhandled_input(true)
 	anim.play("blink")
-	print("End")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -26,13 +24,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func switch_to_game() -> void:
+	Player.score = 0
+	Player.wave = 0
+	Player.lives = 3
+	
 	anim.play("pressed")
 	set_process_unhandled_input(false)
 	await anim.animation_finished
 	
-	# Add screen blackout...
-	
-	# Swap gamestates
 	await Blackout.cover()
 	await get_tree().create_timer(1.5).timeout
 	get_tree().change_scene_to_packed(gameplay_state)

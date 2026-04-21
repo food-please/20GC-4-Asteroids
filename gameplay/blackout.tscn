@@ -39,6 +39,7 @@ _data = {
 }
 
 [node name="Blackout" type="Control" unique_id=1851074103]
+z_index = 9
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

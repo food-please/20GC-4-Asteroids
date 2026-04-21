@@ -42,7 +42,6 @@ func _on_area_entered(area: Area2D) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body != source:
 		if body.has_method("take_hit"):
-			#print("Hit!")
 			var new_hit: = Hit.new()
 			if not hit_hull_sounds.is_empty(): 
 				new_hit.hull_sfx = hit_hull_sounds.pick_random()

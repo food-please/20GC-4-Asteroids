@@ -43,8 +43,8 @@ func _on_player_died() -> void:
 		Events.pause_input.emit(false)
 	
 	else:
-		# Fade out screen
-		print("Game over!")
+		# Fade out screen   
+		$UI/AnimationPlayer.play("hide")
 		await Blackout.cover()
 		await get_tree().create_timer(1.5).timeout
 		get_tree().change_scene_to_packed(menu_state)
