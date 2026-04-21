@@ -1,4 +1,4 @@
-extends Node2D
+class_name AsteroidManager extends Node2D
 
 const ASTEROID_SCENE: = preload("res://asteroids/asteroid.tscn")
 
@@ -21,14 +21,6 @@ func _ready() -> void:
 				asteroid.velocity = asteroid.velocity * (1.0 \
 					+ wave_speed_percentage_increase*Player.wave)
 	)
-	
-	await get_parent().ready
-	
-	await get_tree().process_frame
-	
-	#populate_asteroid_field(start_asteroids, Player.safe_point, Player.SAFE_RADIUS)
-	#Player.safe_point = Vector2.INF
-	#print("Num asteroids: ", get_child_count())
 
 
 func are_any_in_range(point: Vector2, distance: float) -> bool:
@@ -48,7 +40,6 @@ func add_random_asteroid(safe_point: = Vector2.INF, safe_radius: = 0.0) -> void:
 	var new_asteroid: = ASTEROID_SCENE.instantiate()
 	add_child(new_asteroid)
 	new_asteroid.exploded.connect(_on_asteroid_exploded.bind(new_asteroid))
-	#new_asteroid.split.connect(_on_asteroid_split.bind(new_asteroid))
 	
 	var asteroid_sizes: = Asteroid.Size.values()
 	new_asteroid.size = asteroid_sizes.pick_random()
@@ -62,11 +53,8 @@ func add_random_asteroid(safe_point: = Vector2.INF, safe_radius: = 0.0) -> void:
 
 func check_level() -> void: 
 	await get_tree().process_frame
-	print("Remaining: ", get_child_count())
 	if get_child_count() == 0:
-		print("None!")
 		level_finished.emit()
-		
 
 
 func _on_asteroid_exploded(asteroid: Asteroid) -> void:

@@ -88,6 +88,7 @@ func _ready() -> void:
 	else:
 		stats = Types.get(size).stats
 		
+		angular_speed = randf_range(0.1, 1.5)
 		velocity = Vector2(75, 0).rotated(randf_range(-PI, PI))
 		
 		_visibility.screen_exited.connect(

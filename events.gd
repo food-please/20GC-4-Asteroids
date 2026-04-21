@@ -11,3 +11,6 @@ signal pause_input(value: bool)
 
 @warning_ignore("unused_signal")
 signal new_level
+
+@warning_ignore("unused_signal")
+signal start_game

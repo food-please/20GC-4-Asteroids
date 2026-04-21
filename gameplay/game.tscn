@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://pvnkordk0pu8"]
+
+[ext_resource type="Script" uid="uid://c2fyf0ln1trh6" path="res://gameplay/game.gd" id="1_61k16"]
+[ext_resource type="Script" uid="uid://dac652d0vx4r2" path="res://backgrounds/background.gd" id="2_2qxr2"]
+[ext_resource type="PackedScene" uid="uid://bvw7sn74nib08" path="res://gameplay/gameover.tscn" id="2_7fn10"]
+[ext_resource type="PackedScene" uid="uid://bx7jnlq5xu1tx" path="res://backgrounds/background6.tscn" id="3_u2dh6"]
+[ext_resource type="PackedScene" uid="uid://c4835gw3n5amt" path="res://backgrounds/background2.tscn" id="4_uj7k1"]
+[ext_resource type="PackedScene" uid="uid://b0nymrxh1xih6" path="res://backgrounds/background1.tscn" id="5_ebx2d"]
+[ext_resource type="PackedScene" uid="uid://drfun75ueborp" path="res://backgrounds/background3.tscn" id="6_ljpn4"]
+[ext_resource type="PackedScene" uid="uid://eja32sa26ix7" path="res://backgrounds/background5.tscn" id="7_sk1xg"]
+[ext_resource type="PackedScene" uid="uid://by4l1kqrcatas" path="res://backgrounds/background4.tscn" id="8_1ecvv"]
+[ext_resource type="Script" uid="uid://cg42s7txwqab6" path="res://asteroids/asteroid_manager.gd" id="9_kwui8"]
+[ext_resource type="PackedScene" uid="uid://dxht3vpvnagfp" path="res://ship/ship.tscn" id="10_fw84r"]
+[ext_resource type="Resource" uid="uid://bsot0d4n6yjf0" path="res://ship/player/player.stats.tres" id="11_pfdyi"]
+[ext_resource type="Script" uid="uid://dahrilasm6qkc" path="res://weapons/projectile_manager.gd" id="12_shp5p"]
+[ext_resource type="Script" uid="uid://b0kutc24gn1pt" path="res://ship/player/player_controller.gd" id="13_6cgeh"]
+[ext_resource type="Script" uid="uid://dqyblgnmtvhfx" path="res://ui/score_counter.gd" id="14_e4kta"]
+[ext_resource type="Script" uid="uid://pgiwjkm3d2q7" path="res://ui/wave_counter.gd" id="15_vhs8o"]
+[ext_resource type="Script" uid="uid://dciqn4d3487ib" path="res://ui/life_counter.gd" id="16_f0qbb"]
+
+[node name="Game" type="Node2D" unique_id=201139554]
+script = ExtResource("1_61k16")
+menu_state = ExtResource("2_7fn10")
+
+[node name="World" type="Node2D" parent="." unique_id=72250471]
+
+[node name="Background" type="Node2D" parent="World" unique_id=742479202]
+script = ExtResource("2_2qxr2")
+backgrounds = Array[PackedScene]([ExtResource("3_u2dh6"), ExtResource("4_uj7k1"), ExtResource("5_ebx2d"), ExtResource("6_ljpn4"), ExtResource("7_sk1xg"), ExtResource("8_1ecvv")])
+
+[node name="Asteroids" type="Node2D" parent="World" unique_id=1000796361]
+script = ExtResource("9_kwui8")
+start_asteroids = 0
+new_asteroids_per_wave = 1
+
+[node name="Ship" parent="World" unique_id=477776829 instance=ExtResource("10_fw84r")]
+position = Vector2(479, 213)
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+stats = ExtResource("11_pfdyi")
+max_linear_speed = 780.0
+
+[node name="Projectiles" type="Node2D" parent="World" unique_id=1783126243]
+script = ExtResource("12_shp5p")
+
+[node name="PlayerController" type="Node2D" parent="." unique_id=2012226515 node_paths=PackedStringArray("ship")]
+script = ExtResource("13_6cgeh")
+ship = NodePath("../World/Ship")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1333958422]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=634213712]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 89.0
+offset_bottom = 97.0
+scale = Vector2(1.5, 1.5)
+
+[node name="Score" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=958410149]
+layout_mode = 2
+text = "SCORE: 0"
+script = ExtResource("14_e4kta")
+
+[node name="Wave" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=395589605]
+layout_mode = 2
+text = "WAVE: 1"
+script = ExtResource("15_vhs8o")
+
+[node name="Lives" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=80348772]
+layout_mode = 2
+text = "LIVES: 3"
+script = ExtResource("16_f0qbb")

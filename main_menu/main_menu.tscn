@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://cod08iwrd333f"]
+
+[ext_resource type="Script" uid="uid://c1d1xdf0wmk6d" path="res://main_menu/main_menu.gd" id="1_3shxk"]
+[ext_resource type="Texture2D" uid="uid://dgirvppmkke5n" path="res://backgrounds/preview_63.jpg" id="1_oa53l"]
+[ext_resource type="PackedScene" uid="uid://pvnkordk0pu8" path="res://gameplay/game.tscn" id="2_3f7m4"]
+[ext_resource type="Script" uid="uid://cg42s7txwqab6" path="res://asteroids/asteroid_manager.gd" id="3_bws42"]
+[ext_resource type="Texture2D" uid="uid://bfsiwf5dhgpoo" path="res://ui/ui_bg.atlastex" id="4_bws42"]
+
+[sub_resource type="Animation" id="Animation_bws42"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MarginContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3f7m4"]
+resource_name = "blink"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(2.6390162, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6tl50"]
+resource_name = "pressed"
+length = 2.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3, 0.4, 0.5, 0.6, 0.70000005, 0.8, 0.9, 1, 1.1, 1.2, 1.3000001, 3),
+"transitions": PackedFloat32Array(2.6390162, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MarginContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t6bnd"]
+_data = {
+&"RESET": SubResource("Animation_bws42"),
+&"blink": SubResource("Animation_3f7m4"),
+&"pressed": SubResource("Animation_6tl50")
+}
+
+[node name="MainMenu" type="Control" unique_id=1054451633]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3shxk")
+gameplay_state = ExtResource("2_3f7m4")
+
+[node name="Background" type="TextureRect" parent="." unique_id=620812928]
+layout_mode = 0
+offset_left = -378.0
+offset_top = -147.0
+offset_right = 1670.0
+offset_bottom = 877.0
+texture = ExtResource("1_oa53l")
+
+[node name="Asteroids" type="Node2D" parent="." unique_id=1918301907]
+script = ExtResource("3_bws42")
+start_asteroids = 25
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=794613824]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=435241892]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/CenterContainer" unique_id=1083545698]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+texture = ExtResource("4_bws42")
+patch_margin_left = 14
+patch_margin_top = 7
+patch_margin_right = 8
+patch_margin_bottom = 14
+
+[node name="Label" type="Label" parent="MarginContainer/CenterContainer" unique_id=1729885740]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0.29411766, 0.4392157, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 64
+text = " ASTEROIDS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=727965699]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.5
+offset_top = 196.0
+offset_right = 66.5
+offset_bottom = 214.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.29411766, 0.4392157, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "PRESS ANY KEY"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Label" unique_id=93236959]
+libraries/ = SubResource("AnimationLibrary_t6bnd")

@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://bvw7sn74nib08"]
+
+[ext_resource type="Script" uid="uid://ma8qc5u1u8fs" path="res://gameplay/gameover.gd" id="1_domoj"]
+[ext_resource type="Texture2D" uid="uid://dpp7o7ge2iu77" path="res://backgrounds/SpaceBackground1.png" id="1_v3wng"]
+[ext_resource type="Texture2D" uid="uid://da1mqqc6bujr8" path="res://ship/player/player_ship.atlastex" id="2_0v3px"]
+
+[sub_resource type="Animation" id="Animation_v3wng"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterContainer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ship:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1259, -126)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ship:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_0v3px"]
+resource_name = "game_over"
+length = 7.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterContainer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 5, 6),
+"transitions": PackedFloat32Array(6.4980164, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ship:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1259, -126), Vector2(-120, 707)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ship:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 6.2831855, 12.566371, 18.849556, 25.132742, 31.415926, 37.699112]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"end_state"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_domoj"]
+_data = {
+&"RESET": SubResource("Animation_v3wng"),
+&"game_over": SubResource("Animation_0v3px")
+}
+
+[node name="Gameover" type="Control" unique_id=1805376299]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_domoj")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=344369979]
+layout_mode = 0
+offset_left = -50.0
+offset_right = 1230.0
+offset_bottom = 720.0
+texture = ExtResource("1_v3wng")
+
+[node name="Ship" type="TextureRect" parent="." unique_id=2093181868]
+layout_mode = 0
+offset_left = 1259.0
+offset_top = -126.0
+offset_right = 1387.0
+offset_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_0v3px")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=597761335]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CenterContainer" unique_id=593205930]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0.29411766, 0.4392157, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1288178540]
+libraries/ = SubResource("AnimationLibrary_domoj")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=221631553]

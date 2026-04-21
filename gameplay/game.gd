@@ -1,7 +1,12 @@
 extends Node2D
 
+@export var menu_state: PackedScene
+
 
 func _ready() -> void:
+	var root: = Blackout.get_parent()
+	root.move_child.call_deferred(Blackout, root.get_child_count()-1)
+	
 	randomize()
 	
 	#Events.new_level.connect(_on_level_finished)
@@ -14,6 +19,8 @@ func _ready() -> void:
 	Events.pause_input.emit(true)
 	
 	Events.new_level.emit()
+	
+	await Blackout.reveal(0.5)
 	
 	Player.ship.anim.play("hyperspace_in")
 	await Player.ship.anim.animation_finished
@@ -36,11 +43,17 @@ func _on_player_died() -> void:
 		Events.pause_input.emit(false)
 	
 	else:
+		# Fade out screen
 		print("Game over!")
+		await Blackout.cover()
+		await get_tree().create_timer(1.5).timeout
+		get_tree().change_scene_to_packed(menu_state)
 
 func _on_level_finished() -> void:
 	await get_tree().process_frame
 	Events.pause_input.emit(true)
+	
+	await get_tree().create_timer(0.5).timeout
 	
 	Player.ship.anim.play("hyperspace_out")
 	await Player.ship.anim.animation_finished

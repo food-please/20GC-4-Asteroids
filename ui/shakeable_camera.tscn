@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dxsmngd0mytph"]
+
+[ext_resource type="Script" uid="uid://cc440b4f4l7ki" path="res://ui/shakeable_camera.gd" id="1_1grvc"]
+
+[node name="Camera2D" type="Camera2D" unique_id=1022551692]
+anchor_mode = 0
+script = ExtResource("1_1grvc")
+metadata/_edit_lock_ = true

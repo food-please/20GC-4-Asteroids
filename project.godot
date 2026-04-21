@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Asteroids"
-run/main_scene="uid://dqfuxh4nf4kh7"
+run/main_scene="uid://cod08iwrd333f"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="uid://dcn6nswpsrt67"
 
@@ -19,6 +19,12 @@ config/icon="uid://dcn6nswpsrt67"
 
 Events="*uid://d16l85psc8sq0"
 Player="*uid://1cak235ut4hr"
+Camera="*uid://dxsmngd0mytph"
+Blackout="*uid://cu26vovr3adpq"
+
+[gui]
+
+theme/custom_font="uid://bullg3owm3h0c"
 
 [input]
 
