@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bx7jnlq5xu1tx"]
+
+[ext_resource type="Texture2D" uid="uid://bq60ro62ssv42" path="res://backgrounds/spacefield_a-000.png" id="1_7hycp"]
+
+[node name="Background" type="Node2D" unique_id=160049319]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1217057211]
+texture = ExtResource("1_7hycp")
+centered = false

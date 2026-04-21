@@ -1,31 +1,43 @@
 [gd_scene format=3 uid="uid://dqfuxh4nf4kh7"]
 
 [ext_resource type="Script" uid="uid://c2fyf0ln1trh6" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cg42s7txwqab6" path="res://asteroids/asteroid_manager.gd" id="2_5vw27"]
+[ext_resource type="Script" uid="uid://dac652d0vx4r2" path="res://background.gd" id="2_efxa6"]
 [ext_resource type="Script" uid="uid://b0kutc24gn1pt" path="res://ship/player/player_controller.gd" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bx7jnlq5xu1tx" path="res://backgrounds/background6.tscn" id="3_yaehf"]
 [ext_resource type="PackedScene" uid="uid://dxht3vpvnagfp" path="res://ship/ship.tscn" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://dahrilasm6qkc" path="res://weapons/projectile_manager.gd" id="4_7mycd"]
+[ext_resource type="PackedScene" uid="uid://c4835gw3n5amt" path="res://backgrounds/background2.tscn" id="4_074og"]
 [ext_resource type="Resource" uid="uid://bsot0d4n6yjf0" path="res://ship/player/player.stats.tres" id="4_272bh"]
-[ext_resource type="PackedScene" uid="uid://b5lvheiyqev6d" path="res://asteroids/asteroid.tscn" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://b0nymrxh1xih6" path="res://backgrounds/background1.tscn" id="5_cegan"]
 [ext_resource type="Script" uid="uid://cc440b4f4l7ki" path="res://shakeable_camera.gd" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://drfun75ueborp" path="res://backgrounds/background3.tscn" id="6_82xsv"]
+[ext_resource type="PackedScene" uid="uid://eja32sa26ix7" path="res://backgrounds/background5.tscn" id="7_getpj"]
+[ext_resource type="Script" uid="uid://dqyblgnmtvhfx" path="res://ui/score_counter.gd" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://by4l1kqrcatas" path="res://backgrounds/background4.tscn" id="8_ryguw"]
+[ext_resource type="Script" uid="uid://pgiwjkm3d2q7" path="res://ui/wave_counter.gd" id="9_kek77"]
+[ext_resource type="Script" uid="uid://dciqn4d3487ib" path="res://ui/life_counter.gd" id="10_4c57u"]
 
 [node name="Main" type="Node2D" unique_id=201139554]
 script = ExtResource("1_ig7tw")
 
 [node name="World" type="Node2D" parent="." unique_id=72250471]
 
-[node name="Asteroid" parent="World" unique_id=1685582676 instance=ExtResource("5_7mycd")]
-position = Vector2(148, 118)
+[node name="Background" type="Node2D" parent="World" unique_id=742479202]
+script = ExtResource("2_efxa6")
+backgrounds = Array[PackedScene]([ExtResource("3_yaehf"), ExtResource("4_074og"), ExtResource("5_cegan"), ExtResource("6_82xsv"), ExtResource("7_getpj"), ExtResource("8_ryguw")])
+
+[node name="Asteroids" type="Node2D" parent="World" unique_id=1000796361]
+script = ExtResource("2_5vw27")
+start_asteroids = 0
+new_asteroids_per_wave = 1
 
 [node name="Ship" parent="World" unique_id=477776829 instance=ExtResource("4_1bvp3")]
 position = Vector2(479, 213)
 scale = Vector2(0.5, 0.5)
 motion_mode = 1
 stats = ExtResource("4_272bh")
-knockback_resist = 0.0
-linear_acceleration = 1500.0
 max_linear_speed = 780.0
-angular_acceleration = 18.84955592153876
-max_angular_speed = 3.141592653589793
 
 [node name="Projectiles" type="Node2D" parent="World" unique_id=1783126243]
 script = ExtResource("4_7mycd")
@@ -38,3 +50,27 @@ metadata/_edit_lock_ = true
 [node name="PlayerController" type="Node2D" parent="." unique_id=2012226515 node_paths=PackedStringArray("ship")]
 script = ExtResource("3_lquwl")
 ship = NodePath("../World/Ship")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1333958422]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=634213712]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 89.0
+offset_bottom = 97.0
+scale = Vector2(1.5, 1.5)
+
+[node name="Score" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=958410149]
+layout_mode = 2
+text = "SCORE: 0"
+script = ExtResource("8_5vw27")
+
+[node name="Wave" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=395589605]
+layout_mode = 2
+text = "WAVE: 1"
+script = ExtResource("9_kek77")
+
+[node name="Lives" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=80348772]
+layout_mode = 2
+text = "LIVES: 3"
+script = ExtResource("10_4c57u")

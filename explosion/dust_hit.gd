@@ -5,6 +5,9 @@ extends Marker2D
 
 
 func explode(direction: Vector2) -> void:
+	if not is_inside_tree():
+		await ready
+	
 	_particles.direction = direction
 	
 	_anim.play("explode")

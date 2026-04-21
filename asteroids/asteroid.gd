@@ -5,31 +5,40 @@ signal exploded
 
 enum Size { LARGE, SMALL, TINY }
 
-const Properties: Dictionary[Size, Stats] = {
-	Size.LARGE: preload("res://asteroids/asteroid_large.stats.tres"),
-	Size.SMALL: preload("res://asteroids/asteroid_small.stats.tres"),
-	Size.TINY: preload("res://asteroids/asteroid_tiny.stats.tres"),
+## The offset applied to the object as it wraps around the screen.
+const SCREEN_WRAP_OFFSET: = 32
+
+const Types: Dictionary[Size, AsteroidType] = {
+	Size.LARGE: preload("res://asteroids/large/asteroid_large.type.tres"),
+	Size.SMALL: preload("res://asteroids/small/asteroid_small.type.tres"),
+	Size.TINY: preload("res://asteroids/tiny/asteroid_tiny.type.tres"),
 }
 
-const Textures: Dictionary[Size, Array] = {
-	Size.LARGE: [preload("asteroid_large1.atlastex"),
-		preload("asteroid_large2.atlastex"),
-		preload("asteroid_large3.atlastex"),
-		preload("asteroid_large4.atlastex")],
-	
-	Size.SMALL: [preload("asteroid_small1.atlastex"),
-		preload("asteroid_small2.atlastex"),
-		preload("asteroid_small3.atlastex"),
-		preload("asteroid_small4.atlastex")],
-	
-	Size.TINY: [preload("res://asteroids/asteroid_tiny.atlastex")],
-}
-
-const CollisionShapes: Dictionary[Size, Shape2D] = {
-	Size.LARGE: preload("res://asteroids/asteroid_large_collision.tres"),
-	Size.SMALL: preload("res://asteroids/asteroid_small_collision.tres"),
-	Size.TINY: preload("res://asteroids/asteroid_tiny_collision.tres")
-}
+#const Properties: Dictionary[Size, Stats] = {
+	#Size.LARGE: preload("res://asteroids/asteroid_large.stats.tres"),
+	#Size.SMALL: preload("res://asteroids/asteroid_small.stats.tres"),
+	#Size.TINY: preload("res://asteroids/asteroid_tiny.stats.tres"),
+#}
+#
+#const Textures: Dictionary[Size, Array] = {
+	#Size.LARGE: [preload("asteroid_large1.atlastex"),
+		#preload("asteroid_large2.atlastex"),
+		#preload("asteroid_large3.atlastex"),
+		#preload("asteroid_large4.atlastex")],
+	#
+	#Size.SMALL: [preload("asteroid_small1.atlastex"),
+		#preload("asteroid_small2.atlastex"),
+		#preload("asteroid_small3.atlastex"),
+		#preload("asteroid_small4.atlastex")],
+	#
+	#Size.TINY: [preload("res://asteroids/asteroid_tiny.atlastex")],
+#}
+#
+#const CollisionShapes: Dictionary[Size, Shape2D] = {
+	#Size.LARGE: preload("res://asteroids/asteroid_large_collision.tres"),
+	#Size.SMALL: preload("res://asteroids/asteroid_small_collision.tres"),
+	#Size.TINY: preload("res://asteroids/asteroid_tiny_collision.tres")
+#}
 
 @export var size: Size = Size.LARGE:
 	set(value):
@@ -41,12 +50,11 @@ const CollisionShapes: Dictionary[Size, Shape2D] = {
 		if not is_inside_tree():
 			await ready
 		
-		collision_shape.shape = CollisionShapes.get(size)
-		var possible_textures: Array = Textures.get(size)
-		sprite.texture = possible_textures.pick_random()
+		var type: AsteroidType = Types.get(size)
+		collision_shape.shape = type.collision_shape
+		sprite.texture = type.textures.pick_random()
 		
-		print("Set properties")
-		stats = Properties.get(size)
+		stats = type.stats
 
 
 var stats: Stats:
@@ -67,6 +75,8 @@ var stats: Stats:
 var angular_speed: = 0.1
 var velocity: = Vector2.ZERO
 
+@onready var _visibility: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
+
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -76,14 +86,28 @@ func _ready() -> void:
 		set_process(false)
 		set_physics_process(false)
 	else:
-		stats = Properties.get(size)
+		stats = Types.get(size).stats
 		
 		velocity = Vector2(75, 0).rotated(randf_range(-PI, PI))
+		
+		_visibility.screen_exited.connect(
+		func _on_screen_exited() -> void:
+			var bounds: = get_viewport_rect()
+			
+			if position.x < 0:
+				position.x = bounds.end.x + SCREEN_WRAP_OFFSET
+			elif position.x > bounds.end.x:
+				position.x = -SCREEN_WRAP_OFFSET
+			
+			if position.y < 0:
+				position.y = bounds.end.y + SCREEN_WRAP_OFFSET
+			elif position.y > bounds.end.y:
+				position.y = -SCREEN_WRAP_OFFSET
+		)
 
 
 func _physics_process(delta: float) -> void:
 	position += velocity*delta
-	print(position, " ", velocity*delta)
 	rotate(angular_speed*delta)
 
 
@@ -102,7 +126,8 @@ func take_hit(hit: Hit) -> void:
 		
 		var impact_object = impact_scene.instantiate()
 		impact_object.global_position = hit.global_position
-		get_parent().add_child(impact_object)
+		Events.effect_created.emit(impact_object)
+		#get_parent().add_child(impact_object)\
 		impact_object.explode(-hit.knockback_direction)
 
 
@@ -111,7 +136,8 @@ func explode() -> void:
 	var explosion_scene: = preload("res://explosion/explosion.tscn")
 	var explosion: = explosion_scene.instantiate()
 	
-	get_parent().add_child(explosion)
+	Events.effect_created.emit(explosion)
+	#get_parent().add_child(explosion)
 	explosion.global_position = global_position
 	explosion.explosion_frame.connect(_on_explosion_frame)
 	explosion.explode()

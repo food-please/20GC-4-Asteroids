@@ -126,8 +126,15 @@ func explode() -> void:
 	var explosion: = explosion_scene.instantiate()
 	
 	exploded.emit()
+	process_mode = Node.PROCESS_MODE_DISABLED
 	
 	get_parent().add_child(explosion)
 	explosion.global_position = global_position
-	explosion.explosion_frame.connect(queue_free)
+	explosion.explosion_frame.connect(_on_explosion_frame)
+	#explosion.explosion_frame.connect(queue_free)
 	explosion.explode()
+
+
+func _on_explosion_frame() -> void:
+	hide()
+	velocity = Vector2.ZERO

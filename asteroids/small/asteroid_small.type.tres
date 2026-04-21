@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AsteroidType" format=3 uid="uid://c4bo828crw4lk"]
+
+[ext_resource type="Script" uid="uid://bvtp8vxmi16r5" path="res://asteroids/asteroid_type.gd" id="1_qrjsv"]
+[ext_resource type="Shape2D" uid="uid://b6pq756grn5tq" path="res://asteroids/small/asteroid_small_collision.tres" id="1_rj3q7"]
+[ext_resource type="Resource" uid="uid://bw2duukstvv51" path="res://asteroids/small/asteroid_small.stats.tres" id="3_6h81l"]
+[ext_resource type="Texture2D" uid="uid://bw6uyacqlbg51" path="res://asteroids/small/asteroid_small1.atlastex" id="4_yhbek"]
+[ext_resource type="Texture2D" uid="uid://dfukjkk6cgupk" path="res://asteroids/small/asteroid_small2.atlastex" id="5_eqwd3"]
+[ext_resource type="Texture2D" uid="uid://b17ksmprltaf1" path="res://asteroids/small/asteroid_small3.atlastex" id="6_tsxqp"]
+[ext_resource type="Texture2D" uid="uid://diece6brqrwm" path="res://asteroids/small/asteroid_small4.atlastex" id="7_hc5ao"]
+
+[resource]
+script = ExtResource("1_qrjsv")
+stats = ExtResource("3_6h81l")
+textures = Array[Texture]([ExtResource("4_yhbek"), ExtResource("5_eqwd3"), ExtResource("6_tsxqp"), ExtResource("7_hc5ao")])
+collision_shape = ExtResource("1_rj3q7")
+split_chance = 1.0
+max_new_asteroids = 4
+metadata/_custom_type_script = "uid://bvtp8vxmi16r5"

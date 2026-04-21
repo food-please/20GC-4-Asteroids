@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c4835gw3n5amt"]
+
+[ext_resource type="Texture2D" uid="uid://dgirvppmkke5n" path="res://backgrounds/preview_63.jpg" id="1_lgy4m"]
+
+[node name="Background" type="Node2D" unique_id=160049319]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1217057211]
+position = Vector2(-227, -184)
+texture = ExtResource("1_lgy4m")
+centered = false

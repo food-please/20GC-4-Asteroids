@@ -10,6 +10,14 @@ func _ready() -> void:
 		func _on_ship_exploded() -> void:
 			process_mode = Node.PROCESS_MODE_DISABLED
 	)
+	
+	Events.pause_input.connect(
+		func _on_input_paused(value: bool) -> void:
+			if value == true:
+				process_mode = Node.PROCESS_MODE_DISABLED
+			else:
+				process_mode = Node.PROCESS_MODE_INHERIT
+	)
 
 
 func _process(delta: float) -> void:

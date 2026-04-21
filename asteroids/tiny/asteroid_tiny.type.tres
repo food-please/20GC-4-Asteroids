@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AsteroidType" format=3 uid="uid://cdm7x6ce7l75u"]
+
+[ext_resource type="Script" uid="uid://bvtp8vxmi16r5" path="res://asteroids/asteroid_type.gd" id="1_1ucpy"]
+[ext_resource type="Shape2D" uid="uid://dsc4ffh2t3il1" path="res://asteroids/tiny/asteroid_tiny_collision.tres" id="1_yykex"]
+[ext_resource type="Resource" uid="uid://dkc5kis27pixq" path="res://asteroids/tiny/asteroid_tiny.stats.tres" id="3_1mbs1"]
+[ext_resource type="Texture2D" uid="uid://bwsf5o75hrsx0" path="res://asteroids/tiny/asteroid_tiny.atlastex" id="4_eatia"]
+
+[resource]
+script = ExtResource("1_1ucpy")
+stats = ExtResource("3_1mbs1")
+textures = Array[Texture]([ExtResource("4_eatia")])
+collision_shape = ExtResource("1_yykex")
+metadata/_custom_type_script = "uid://bvtp8vxmi16r5"

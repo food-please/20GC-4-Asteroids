@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b0nymrxh1xih6"]
+
+[ext_resource type="Texture2D" uid="uid://mdqpfi2c3osi" path="res://backgrounds/space1.png" id="1_hr4rt"]
+
+[node name="Background" type="Node2D" unique_id=160049319]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1217057211]
+texture = ExtResource("1_hr4rt")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1575391473]
+position = Vector2(0, -78)
+texture = ExtResource("1_hr4rt")
+centered = false
+offset = Vector2(1024, 0)
