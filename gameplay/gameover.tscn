@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ma8qc5u1u8fs" path="res://gameplay/gameover.gd" id="1_domoj"]
 [ext_resource type="Texture2D" uid="uid://dpp7o7ge2iu77" path="res://backgrounds/SpaceBackground1.png" id="1_v3wng"]
 [ext_resource type="Texture2D" uid="uid://da1mqqc6bujr8" path="res://ship/player/player_ship.atlastex" id="2_0v3px"]
+[ext_resource type="AudioStream" uid="uid://bwojf88rej0hh" path="res://music/plains_of_luminescence.mp3" id="2_qv1ap"]
 
 [sub_resource type="Animation" id="Animation_v3wng"]
 length = 0.001
@@ -112,6 +113,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_domoj")
+lose_theme = ExtResource("2_qv1ap")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=344369979]
 layout_mode = 0

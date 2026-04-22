@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://bdeschdfc6nwf"]
+
+[ext_resource type="Script" uid="uid://bghimfkjowk7j" path="res://ui/credits/credits.gd" id="1_ydyd3"]
+[ext_resource type="Texture2D" uid="uid://dgirvppmkke5n" path="res://backgrounds/preview_63.jpg" id="2_2n5wy"]
+
+[sub_resource type="Animation" id="Animation_6i6rq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/Control/CenterContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(192.5, 500)]
+}
+
+[sub_resource type="Animation" id="Animation_ydyd3"]
+resource_name = "default"
+length = 20.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/Control/CenterContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(192.5, 600), Vector2(192.5, -1150)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2n5wy"]
+_data = {
+&"RESET": SubResource("Animation_6i6rq"),
+&"default": SubResource("Animation_ydyd3")
+}
+
+[node name="Credits" type="Control" unique_id=99081282]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ydyd3")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1616860175]
+layout_mode = 0
+offset_left = -378.0
+offset_top = -147.0
+offset_right = 1670.0
+offset_bottom = 877.0
+texture = ExtResource("2_2n5wy")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=132058419]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="Control" type="Control" parent="MarginContainer" unique_id=100372319]
+clip_children = 2
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/Control" unique_id=1418238208]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -319.5
+offset_top = 500.0
+offset_right = 319.5
+offset_bottom = 1599.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Control/CenterContainer" unique_id=928120790]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Header" type="Label" parent="MarginContainer/Control/CenterContainer/VBoxContainer" unique_id=1659590553]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Credits" type="Label" parent="MarginContainer/Control/CenterContainer/VBoxContainer" unique_id=1002271215]
+layout_mode = 2
+text = "512 Sound Effects (8-bit style)
+Author: SubspaceAudio
+License: CC0
+https://opengameart.org/content/512-sound-effects-8-bit-style
+
+Persevere
+Author: vitalezzz
+License: CC0
+https://opengameart.org/content/persevere
+
+Plains of Luminescence
+Author: vitalezzz
+License: CC0
+https://opengameart.org/content/plains-of-luminescence
+
+Simple Space
+Author: Kenney
+License: CC0
+https://opengameart.org/content/simple-space
+
+Space Backdrop
+Author: beren77
+License: CC0
+https://opengameart.org/content/space-backdrop
+
+Space Background
+Author: StumpyStrust
+License: CC-BY-SA 3.0
+https://opengameart.org/content/space-background-2
+
+Space Backgrounds
+Author: fraang
+License: CC-BY-SA 3.0
+https://opengameart.org/content/space-backgrounds-0
+
+Space Backgrounds
+Author: scorcher24
+License: CC0
+https://opengameart.org/content/space-backgrounds
+
+UI Pack - Sci-Fi
+Author: Kenney.nl
+License: CC0
+https://opengameart.org/content/ui-pack-sci-fi
+
+Developer: Caleb \"food-please\""
+
+[node name="Thanks" type="Label" parent="MarginContainer/Control/CenterContainer/VBoxContainer" unique_id=1272504140]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Thanks for Playing!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1020401916]
+libraries/ = SubResource("AnimationLibrary_2n5wy")
+autoplay = &"default"

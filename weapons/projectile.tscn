@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://buxca0u6e5ptu" path="res://weapons/projectile.gd" id="1_wiw7v"]
 
 [node name="Projectile" type="Area2D" unique_id=689295585]
+modulate = Color(0.9882353, 0.7882353, 0, 1)
 script = ExtResource("1_wiw7v")
 metadata/_edit_group_ = true
 

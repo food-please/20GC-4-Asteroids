@@ -23,6 +23,7 @@ func _ready() -> void:
 	await Blackout.reveal(0.5)
 	
 	Player.ship.anim.play("hyperspace_in")
+	Music.play_sfx(Player.ship.warp_in_sfx)
 	await Player.ship.anim.animation_finished
 	Events.pause_input.emit(false)
 
@@ -38,14 +39,15 @@ func _on_player_died() -> void:
 		Player.ship.show()
 		Player.ship.process_mode = Node.PROCESS_MODE_INHERIT
 		Player.ship.anim.play("hyperspace_in")
+		Music.play_sfx(Player.ship.warp_in_sfx)
 		await Player.ship.anim.animation_finished
 		
 		Events.pause_input.emit(false)
 	
 	else:
-		# Fade out screen   
 		$UI/AnimationPlayer.play("hide")
 		await Blackout.cover()
+		Music.fade(1.2)
 		await get_tree().create_timer(1.5).timeout
 		get_tree().change_scene_to_packed(menu_state)
 
@@ -56,6 +58,7 @@ func _on_level_finished() -> void:
 	await get_tree().create_timer(0.5).timeout
 	
 	Player.ship.anim.play("hyperspace_out")
+	Music.play_sfx(Player.ship.warp_out_sfx)
 	await Player.ship.anim.animation_finished
 	
 	await get_tree().create_timer(2).timeout
@@ -67,6 +70,7 @@ func _on_level_finished() -> void:
 	Events.new_level.emit()
 	await get_tree().process_frame
 	Player.ship.anim.play("hyperspace_in")
+	Music.play_sfx(Player.ship.warp_in_sfx)
 	await Player.ship.anim.animation_finished
 	Events.pause_input.emit(false)
 	#Events.pause_input.emit(false)

@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://c1d1xdf0wmk6d" path="res://main_menu/main_menu.gd" id="1_3shxk"]
 [ext_resource type="Texture2D" uid="uid://dgirvppmkke5n" path="res://backgrounds/preview_63.jpg" id="1_oa53l"]
 [ext_resource type="PackedScene" uid="uid://pvnkordk0pu8" path="res://gameplay/game.tscn" id="2_3f7m4"]
+[ext_resource type="AudioStream" uid="uid://clxip5572prr1" path="res://music/persevere.mp3" id="2_6tl50"]
 [ext_resource type="Script" uid="uid://cg42s7txwqab6" path="res://asteroids/asteroid_manager.gd" id="3_bws42"]
+[ext_resource type="AudioStream" uid="uid://dlhu1evqptp7t" path="res://ui/sfx_menu_select4.wav" id="3_t6bnd"]
 [ext_resource type="Texture2D" uid="uid://bfsiwf5dhgpoo" path="res://ui/ui_bg.atlastex" id="4_bws42"]
 
 [sub_resource type="Animation" id="Animation_bws42"]
@@ -32,6 +34,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Label2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_3f7m4"]
 resource_name = "blink"
@@ -48,6 +62,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(2.6390162, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Label2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_6tl50"]
@@ -78,6 +104,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Label2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_t6bnd"]
 _data = {
@@ -94,6 +132,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3shxk")
+menu_theme = ExtResource("2_6tl50")
+menu_pressed = ExtResource("3_t6bnd")
 gameplay_state = ExtResource("2_3f7m4")
 
 [node name="Background" type="TextureRect" parent="." unique_id=620812928]
@@ -159,3 +199,22 @@ horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Label" unique_id=93236959]
 libraries/ = SubResource("AnimationLibrary_t6bnd")
+
+[node name="Label2" type="Label" parent="." unique_id=179196567]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -292.0
+offset_top = -46.0
+offset_right = -14.0
+offset_bottom = -19.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Press C for Credits"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1228514259]

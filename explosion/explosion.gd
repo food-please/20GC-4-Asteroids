@@ -2,6 +2,15 @@ extends Marker2D
 
 signal explosion_frame
 
+const SFX: = [
+	preload("res://explosion/sfx_exp_medium1.wav"),
+	preload("res://explosion/sfx_exp_medium5.wav"),
+	preload("res://explosion/sfx_exp_medium6.wav"),
+	preload("res://explosion/sfx_exp_medium7.wav"),
+	preload("res://explosion/sfx_exp_medium8.wav"),
+	preload("res://explosion/sfx_exp_medium9.wav"),
+]
+
 @export var particle_colours: Gradient
 
 @onready var _anim: AnimationPlayer = $AnimationPlayer
@@ -13,7 +22,7 @@ func _ready() -> void:
 
 
 func explode() -> void:
-	#SFX.play(load("res://sfx/sfx_exp_medium1.wav"))
+	Music.play_sfx(SFX.pick_random())
 	_anim.play("explode")
 	await _anim.animation_finished
 	queue_free()

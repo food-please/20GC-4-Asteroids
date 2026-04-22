@@ -18,6 +18,9 @@ const MAX_COLLISIONS_PER_FRAME: = 4
 @export var angular_acceleration: = 6*PI
 @export var max_angular_speed: = PI
 
+@export var warp_in_sfx: AudioStream
+@export var warp_out_sfx: AudioStream
+
 ## Determines how the object is currently rotating each frame. Positive is clockwise.
 ## Note that the object's velocity and current facing aren't necessarily related. This is usually
 ## only relevant when forward (or backwards) thrust is applied.
@@ -124,6 +127,8 @@ func explode() -> void:
 	
 	var explosion_scene: = preload("res://explosion/explosion.tscn")
 	var explosion: = explosion_scene.instantiate()
+	
+	Music.play_sfx(preload("res://ship/sfx_exp_long4.wav"))
 	
 	exploded.emit()
 	process_mode = Node.PROCESS_MODE_DISABLED

@@ -18,6 +18,10 @@ func _ready() -> void:
 			else:
 				process_mode = Node.PROCESS_MODE_INHERIT
 	)
+	
+	$WeaponSound.pitch_scale = randf_range(0.75, 1.25)
+	$WeaponSound.stream = preload("res://ship/sfx_wpn_laser8.wav")
+	
 
 
 func _process(delta: float) -> void:
@@ -50,6 +54,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		new_bullet.position = ship.position
 		new_bullet.source = ship
 		Events.projectile_fired.emit(new_bullet)
+		
+		$WeaponSound.play()
 		#if ship.primary_weapon != null:
 			#ship.primary_weapon.fire()
 #
